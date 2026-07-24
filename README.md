@@ -34,3 +34,23 @@ Before running the workflow, ensure you have:
       ├── log.txt
       └── SEQUENCERUN.../
           └── derivatives.dat
+
+
+## Script 2: Data Extraction & Processing (`TOF_data_arranger.py`)
+
+### How it Works
+1. Automatically reads an available template file to parse the species definitions, identifying all gas-phase species where `inSite = 0`.
+2. Traverses the directory hierarchy (`temperature/pressure/SEQUENCERUN.../derivatives.dat`).
+3. Parses the header row of each `derivatives.dat` file to dynamically locate the correct column index for each gas-phase species.
+4. Extracts the final simulation value (TOF) from the last line of the data file.
+5. Formats and organizes the results into tab-separated records.
+
+### Required Inputs
+* The generated folder structure from Script 1 (`temperature/pressure/.../derivatives.dat`).
+* At least one `input_T.0.mkm` template file to automatically detect gas-phase species.
+
+### Outputs
+* Individual `.dat` files for each detected gas-phase species (e.g., `H2.dat`, `CH4.dat`, `C2H4.dat`).
+* Each output file contains tab-separated columns structured as:
+  ```text
+  Pressure    Temperature    TOF
